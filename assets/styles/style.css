@@ -195,10 +195,9 @@ button {
 }
 
 
-
+/* Поиск */
 #search-form {
     margin-top: 10px;
-    position: absolute;
     top: 75px;
     right: 10px;
     position: sticky;
@@ -333,4 +332,90 @@ footer li {
     border-radius: 4px !important;
     font-size: 10px !important;
     padding: 4px 8px !important;
+}
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+    #search-form input,
+    #search-form select,
+    #search-form button,
+    #search-form .reset-button {
+        width: 100%;
+    }
+
+    #search-form .reset-button {
+        text-align: center;
+    }
+
+
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .topnav .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .topnav-link ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 0;
+    }
+
+    #search-form {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+        width: 100%;
+        gap: 10px;
+    }
+
+    #search-form input, #search-form select, #search-form button, #search-form .reset-button {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 10px;
+    }
+
+    #search-form .reset-button {
+        text-align: center;
+    }
+
+    #product-list {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px 0;
+        gap: 15px;
+    }
+
+    #product-list .product {
+        padding: 18px;
+        min-width: 0;
+    }
+
+    #product-list .product_img_label img {
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    #product-list .price_buy {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    footer .container {
+        flex-direction: column;
+        padding: 0 12px;
+        gap: 15px;
+    }
 }
