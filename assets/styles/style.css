@@ -180,6 +180,8 @@ button {
 #cart-contact-form input {
     padding: 7px;
     width: 350px;
+
+    width: 100%;
 }
 #cart-contact-form button {
     padding: 8px 16px;
@@ -206,7 +208,10 @@ button {
 
 #products h1 {
     text-align: center;
-    margin: 15px 0 0 0;
+    margin: 30px 0 0 0;
+}
+#products #search-param {
+    margin: 15px 0 15px 20px;
 }
 #product-list {
     display: grid;
@@ -370,6 +375,17 @@ footer li {
         padding: 0;
     }
 
+    #cart-contact-form .cart-form-contacts-group {
+    width: 100%;
+    max-width: 350px;
+    }
+
+    /* #cart .block-cart {
+    max-width: 100%;
+    max-height: 100vh;
+    overflow: auto;
+    } */
+
     #search-form {
         position: static;
         display: flex;
@@ -417,5 +433,9 @@ footer li {
         flex-direction: column;
         padding: 0 12px;
         gap: 15px;
+    }
+
+    footer #brand-list {
+    column-count: 2;
     }
 }
