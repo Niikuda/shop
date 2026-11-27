@@ -176,50 +176,50 @@ echo PAGE_HEAD;
                     $search_param_az_or_za = $search_param_a_to_z . $search_param_z_to_a;
 
                     echo "<div>";
-                    $search_param = "Параметры поиска: ";
-                    // Проверка диапазона цен
-                    if ($has_min && $has_max && $min_price_num > $max_price_num) {
-                        $search_param = "";
-                    // Поиск + минимальная и/или максимальная цены + от А до Я или от Я до А
-                    } elseif ($search != '' && $has_min && $has_max && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') || $search != '' && ($has_min || $has_max) && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
-                        $search_param .= $search_param_name_search . "; " . $search_param_price . "; " . $search_param_az_or_za;
-                    // Поиск + от А до Я или от Я до А
-                    } elseif ($search != '' && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
-                        $search_param .= $search_param_name_search . "; " . $search_param_az_or_za;
-                    // Минимальная и/или максимальная цены + от А до Я или от Я до А
-                    } elseif ($has_min && $has_max && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') || ($has_min || $has_max) && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
-                        $search_param .= $search_param_price . "; " . $search_param_az_or_za;
-                    // Только от А до Я или от Я до А
-                    } elseif ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') {
-                        $search_param .= $search_param_az_or_za;
+                        $search_param = "Параметры поиска: ";
+                        // Проверка диапазона цен
+                        if ($has_min && $has_max && $min_price_num > $max_price_num) {
+                            $search_param = "";
+                        // Поиск + минимальная и/или максимальная цены + от А до Я или от Я до А
+                        } elseif ($search != '' && $has_min && $has_max && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') || $search != '' && ($has_min || $has_max) && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
+                            $search_param .= $search_param_name_search . "; " . $search_param_price . "; " . $search_param_az_or_za;
+                        // Поиск + от А до Я или от Я до А
+                        } elseif ($search != '' && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
+                            $search_param .= $search_param_name_search . "; " . $search_param_az_or_za;
+                        // Минимальная и/или максимальная цены + от А до Я или от Я до А
+                        } elseif ($has_min && $has_max && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') || ($has_min || $has_max) && ($sort == 'name_a_to_z' || $sort == 'name_z_to_a')) {
+                            $search_param .= $search_param_price . "; " . $search_param_az_or_za;
+                        // Только от А до Я или от Я до А
+                        } elseif ($sort == 'name_a_to_z' || $sort == 'name_z_to_a') {
+                            $search_param .= $search_param_az_or_za;
 
-                    // Поиск + минимальная и максимальная цены
-                    } elseif ($search != '' && $has_min && $has_max) {
-                        $search_param .= $search_param_name_search . "; " . $search_param_price;
-                    // Только минимальная и максимальная цены
-                    } elseif ($has_min && $has_max) {
-                        $search_param .= $search_param_price;
-                    // Поиск + минимальная цена
-                    } elseif ($search != '' && $has_min) {
-                        $search_param .= $search_param_name_search . "; " . $search_param_price;
-                    // Только минимальная цена
-                    } elseif ($has_min) {
-                        $search_param .= $search_param_price;
-                    // Поиск + максимальная цена
-                    } elseif ($search != '' && $has_max) {
-                        $search_param .= $search_param_name_search . "; " . $search_param_price;
-                    // Только максимальная цена
-                    } elseif ($has_max) {
-                        $search_param .= $search_param_price;
-                    // Только поиск
-                    } elseif ($search != '') {
-                        $search_param .= $search_param_name_search;
-                    // Без фильтров
-                    } else {
-                        $search_param = "";
-                    }
+                        // Поиск + минимальная и максимальная цены
+                        } elseif ($search != '' && $has_min && $has_max) {
+                            $search_param .= $search_param_name_search . "; " . $search_param_price;
+                        // Только минимальная и максимальная цены
+                        } elseif ($has_min && $has_max) {
+                            $search_param .= $search_param_price;
+                        // Поиск + минимальная цена
+                        } elseif ($search != '' && $has_min) {
+                            $search_param .= $search_param_name_search . "; " . $search_param_price;
+                        // Только минимальная цена
+                        } elseif ($has_min) {
+                            $search_param .= $search_param_price;
+                        // Поиск + максимальная цена
+                        } elseif ($search != '' && $has_max) {
+                            $search_param .= $search_param_name_search . "; " . $search_param_price;
+                        // Только максимальная цена
+                        } elseif ($has_max) {
+                            $search_param .= $search_param_price;
+                        // Только поиск
+                        } elseif ($search != '') {
+                            $search_param .= $search_param_name_search;
+                        // Без фильтров
+                        } else {
+                            $search_param = "";
+                        }
 
-                    echo $search_param;
+                        echo $search_param;
                     echo "</div>";
 
 
@@ -235,10 +235,8 @@ echo PAGE_HEAD;
                 <div id="product-list">
                     <?php
 
-                    // $count = 0;
 
                     while ($prod = mysqli_fetch_assoc($q_prods)) {
-                        // $count++;
 
                         echo '<div class="product">
                         <a href="product.php?id=' . $prod['id'] . '">

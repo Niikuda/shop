@@ -66,6 +66,11 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
                         </div>
 
                         <div class="form-group">
+                            <label>Имя</label>
+                            <input type="text" name="name" required>
+                        </div>
+
+                        <div class="form-group">
                             <label>password</label>
                             <input type="password" name="password">
                         </div>
@@ -77,12 +82,13 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
                 </section>
             <?php } ?>
 
+            <!-- Восстановление пароля -->
             <?php if (isset($_GET['mod']) && $_GET['mod'] == 'restore') { ?>
                 <section class="auth_section">
                     <form action="<?= URL_CONTROLLERS ?>users.php" method="post">
                         <h1>Восстановление пароля:</h1>
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label>Логин</label>
                             <input type="text" name="login">
                         </div>
@@ -90,11 +96,17 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
                         <div class="form-group">
                             <label>Новый пароль</label>
                             <input type="password" name="password">
+                        </div> -->
+
+                        <div class="form-group">
+                            <label>Электронная почта</label>
+                            <input type="email" name="email" required>
                         </div>
 
                         <button type="submit" name="restore_go">Отправить</button>
                     </form>
-                    <a href="users.php">Авторизация</a>
+                    <!-- <a href="users.php">Авторизация</a> -->
+                    <a href="login.php">Авторизация</a>
                 </section>
             <?php } ?>
 
@@ -127,27 +139,27 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
         ?>
 
 
-        <?php
-        $s = DBQuery(" SELECT * FROM `users`");
-        echo '<table border="1">
-             <tr>
-                 <th>id</th>
+        <!-- <?php
+        // $s = DBQuery(" SELECT * FROM `users`");
+        // echo '<table border="1">
+        //      <tr>
+        //          <th>id</th>
 
-                 <th>login</th>
-                 <th>email</th>
-                 <th>password</th>
-             </tr>';
-        while ($p = mysqli_fetch_assoc($s)) {
-            echo '<tr class="product-row">
-                    <td class="prod_id">' . $p['id'] . '</td>
+        //          <th>login</th>
+        //          <th>email</th>
+        //          <th>password</th>
+        //      </tr>';
+        // while ($p = mysqli_fetch_assoc($s)) {
+        //     echo '<tr class="product-row">
+        //             <td class="prod_id">' . $p['id'] . '</td>
 
-                    <td class="login">' . $p['login'] . '</td>
-                    <td class="email">' . $p['email'] . '</td>
-                    <td class="password">' . $p['password'] . '</td>
-                </tr>';
-        }
-        echo '</table>';
-        ?>
+        //             <td class="login">' . $p['login'] . '</td>
+        //             <td class="email">' . $p['email'] . '</td>
+        //             <td class="password">' . $p['password'] . '</td>
+        //         </tr>';
+        // }
+        // echo '</table>';
+        ?> -->
 
     </main>
     <?php include_once(DIR_BLOCKS . 'footer.php'); 
