@@ -57,12 +57,12 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
 
                         <div class="form-group">
                             <label>login</label>
-                            <input type="text" name="login">
+                            <input type="text" name="login" required>
                         </div>
 
                         <div class="form-group">
                             <label>email</label>
-                            <input type="email" name="email">
+                            <input type="email" name="email" required>
                         </div>
 
                         <div class="form-group">
@@ -72,13 +72,14 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
 
                         <div class="form-group">
                             <label>password</label>
-                            <input type="password" name="password">
+                            <input type="password" name="password" required>
                         </div>
 
                         <button type="submit" name="reg_go">Отправить</button>
                         <button type="button" class="reg_go_exit">Отмена</button>
                     </form>
-                    <a href="users.php">Авторизация</a>
+                    <!-- <a href="users.php">Авторизация</a> -->
+                    <a href="login.php">Авторизация</a>
                 </section>
             <?php } ?>
 
@@ -120,12 +121,12 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
 
                         <div class="form-group">
                             <label>login</label>
-                            <input type="text" name="login">
+                            <input type="text" name="login" required>
                         </div>
 
                         <div class="form-group">
                             <label>password</label>
-                            <input type="password" name="password">
+                            <input type="password" name="password" required>
                         </div>
 
                         <button type="submit" name="auth_go">Отправить</button>

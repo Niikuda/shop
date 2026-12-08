@@ -24,35 +24,84 @@ if (isset($_POST['log_out'])) {
 //     }
 // }
 
+// if (isset($_POST['reg_go'])) {
+//     $login = trim($_POST['login']);
+//     $name = trim($_POST['name']);
+//     $email = trim($_POST['email']);
+//     $role = 7;
+//     $password = $_POST['password'];
+//     $avatar = '';
+//     if ($login == '' || $name == '' || $email == '' || $password == '') {
+//         $_SESSION['notice'] = 'Заполните все поля';
+//     } else {
+//         $check = mysqli_prepare($db, "SELECT id FROM users WHERE login = ?");
+//         mysqli_stmt_bind_param($check, "s", $login);
+//         mysqli_stmt_execute($check);
+//         mysqli_stmt_bind_result($check, $found_id);
+
+//         $login_found = mysqli_stmt_fetch($check);
+//         mysqli_stmt_close($check);
+
+//         if ($login_found) {
+//             $_SESSION['notice'] = 'Такой логин уже занят';
+//         } else {
+//             $h_pass = password_hash($password, PASSWORD_DEFAULT);
+//             $stmt = mysqli_prepare($db, "INSERT INTO users (login, name, email, role, avatar, password) VALUES (?, ?, ?, ?, ?, ?)");
+//             mysqli_stmt_bind_param($stmt, "sssiss", $login, $name, $email, $role, $avatar, $h_pass);
+//             mysqli_stmt_execute($stmt);
+//             mysqli_stmt_close($stmt);
+//             $_SESSION['notice'] = 'Регистрация успешна';
+//         }
+//     }
+// }
+
 if (isset($_POST['reg_go'])) {
     $login = trim($_POST['login']);
     $name = trim($_POST['name']);
     $email = trim($_POST['email']);
-    $role = 7;
     $password = $_POST['password'];
+    $role = 7;
     $avatar = '';
-    if ($login == '' || $name == '' || $email == '' || $password == '') {
-        $_SESSION['notice'] = 'Заполните все поля';
+    
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
+        $_SESSION['notice'] = 'Неправильный email';
     } else {
-        $check = mysqli_prepare($db, "SELECT id FROM users WHERE login = ?");
-        mysqli_stmt_bind_param($check, "s", $login);
-        mysqli_stmt_execute($check);
-        mysqli_stmt_bind_result($check, $found_id);
-
-        $login_found = mysqli_stmt_fetch($check);
-        mysqli_stmt_close($check);
-
-        if ($login_found) {
-            $_SESSION['notice'] = 'Такой логин уже занят';
+        $password_length = strlen($password);
+        if ($password_length < 8) {
+            $_SESSION['notice'] = 'Пароль должен содержать минимум 8 символов';
         } else {
-            $h_pass = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = mysqli_prepare($db, "INSERT INTO users (login, name, email, role, avatar, password) VALUES (?, ?, ?, ?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "sssiss", $login, $name, $email, $role, $avatar, $h_pass);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
-            $_SESSION['notice'] = 'Регистрация успешна';
+            $check_e = mysqli_prepare($db, "SELECT id FROM users WHERE email = ?");
+            mysqli_stmt_bind_param($check_e, "s", $email);
+            mysqli_stmt_execute($check_e);
+            mysqli_stmt_bind_result($check_e, $found_id);
+            $email_found = mysqli_stmt_fetch($check_e);
+            mysqli_stmt_close($check_e);
+
+            if ($email_found) {
+                $_SESSION['notice'] = 'Такой email уже занят';
+            } else {
+                $check_l = mysqli_prepare($db, "SELECT id FROM users WHERE login = ?");
+                mysqli_stmt_bind_param($check_l, "s", $login);
+                mysqli_stmt_execute($check_l);
+                mysqli_stmt_bind_result($check_l, $found_id);
+                $login_found = mysqli_stmt_fetch($check_l);
+                mysqli_stmt_close($check_l);
+
+                if ($login_found) {
+                    $_SESSION['notice'] = 'Такой логин уже занят';
+                } else {
+                    $h_pass = password_hash($password, PASSWORD_DEFAULT);
+                    $stmt = mysqli_prepare($db, "INSERT INTO users (login, name, email, role, avatar, password) VALUES (?, ?, ?, ?, ?, ?)");
+                    mysqli_stmt_bind_param($stmt, "sssiss", $login, $name, $email, $role, $avatar, $h_pass);
+                    mysqli_stmt_execute($stmt);
+                    mysqli_stmt_close($stmt);
+                    $_SESSION['notice'] = 'Регистрация успешна';
+                }
+            }
         }
     }
+    header("Location:" . URL_ROOT . "login.php?mod=reg");
+    exit;
 }
 
 if (isset($_POST['auth_go'])) {
@@ -68,11 +117,10 @@ if (isset($_POST['auth_go'])) {
             $_SESSION['user_role'] = $check_login_arr['role'];
             $_SESSION['notice'] = 'Вы успешно авторизовались';
         } else {
-            echo 'Пароль не верен';
+        $_SESSION['notice'] = 'Неверный пароль';
         }
-
     } else {
-        echo 'Логин не верен';
+        $_SESSION['notice'] = 'Несуществующий логин';
     }
 }
 
