@@ -89,16 +89,6 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
                     <form action="<?= URL_CONTROLLERS ?>users.php" method="post">
                         <h1>Восстановление пароля:</h1>
 
-                        <!-- <div class="form-group">
-                            <label>Логин</label>
-                            <input type="text" name="login">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Новый пароль</label>
-                            <input type="password" name="password">
-                        </div> -->
-
                         <div class="form-group">
                             <label>Электронная почта</label>
                             <input type="email" name="email" required>
@@ -139,32 +129,8 @@ echo '<link rel="stylesheet" href="' . URL_STYLES . 'login.css">';
         }
         ?>
 
-
-        <!-- <?php
-        // $s = DBQuery(" SELECT * FROM `users`");
-        // echo '<table border="1">
-        //      <tr>
-        //          <th>id</th>
-
-        //          <th>login</th>
-        //          <th>email</th>
-        //          <th>password</th>
-        //      </tr>';
-        // while ($p = mysqli_fetch_assoc($s)) {
-        //     echo '<tr class="product-row">
-        //             <td class="prod_id">' . $p['id'] . '</td>
-
-        //             <td class="login">' . $p['login'] . '</td>
-        //             <td class="email">' . $p['email'] . '</td>
-        //             <td class="password">' . $p['password'] . '</td>
-        //         </tr>';
-        // }
-        // echo '</table>';
-        ?> -->
-
     </main>
     <?php include_once(DIR_BLOCKS . 'footer.php'); 
-    // print_r($_SESSION);
     ?>
 </body>
 
