@@ -59,8 +59,9 @@ if (isset($_POST['reg_go'])) {
     exit;
 }
 
+
 if (isset($_POST['auth_go'])) {
-    $login = $_POST['login'];
+    $login = trim($_POST['login']);
     $password = $_POST['password'];
     if ($login == '' || $password == '') {
         $_SESSION['notice'] = 'Заполните все поля';
@@ -69,25 +70,24 @@ if (isset($_POST['auth_go'])) {
         mysqli_stmt_bind_param($stmt, "s", $login);
         mysqli_stmt_execute($stmt);
         $check_login = mysqli_stmt_get_result($stmt);
-        if (mysqli_num_rows($check_login) > 0) {
-            $check_login_arr = mysqli_fetch_array($check_login);
+        $check_login_arr = mysqli_fetch_array($check_login);
+        mysqli_stmt_close($stmt);
+        if ($check_login_arr == false) {
+            $_SESSION['notice'] = 'Такой логин не существует';
+        } else {
             if (password_verify($password, $check_login_arr['password'])) {
                 session_regenerate_id(true);
-                $_SESSION['login'] = $login;
+                $_SESSION['login'] = $check_login_arr['login'];
                 $_SESSION['user_role'] = $check_login_arr['role'];
                 $_SESSION['notice'] = 'Вы успешно авторизовались';
             } else {
-                $_SESSION['notice'] = 'Неверный логин или пароль';
+                $_SESSION['notice'] = 'Неверный пароль';
             }
-        } else {
-            $_SESSION['notice'] = 'Неверный логин или пароль';
         }
-        mysqli_stmt_close($stmt);
     }
     header("Location:" . URL_ROOT . "login.php");
     exit;
 }
-
 
 if (isset($_POST['restore_go'])) {
     $email = trim($_POST['email']);
