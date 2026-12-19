@@ -7,6 +7,16 @@ body,
 html {
     margin: 0;
     background-color: #e7e7e7;
+
+        min-height: 100%;
+}
+body {
+        min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
 }
 
 a{
