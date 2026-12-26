@@ -53,7 +53,20 @@ function prod_props($name, $array)
 }
 echo PAGE_HEAD;
 ?>
-<title> <?= $prod_fullname ?> </title>
+
+<?php
+    if ($product_error == '') {
+?>
+    <title><?= $prod_fullname ?></title>
+<?php
+    } else {
+?>
+    <title>Товар не найден</title>
+<?php
+    }
+?>
+
+
 <link rel="stylesheet" href="styles/product.css">
 <!-- <link rel="stylesheet" href="styles/index.css"> -->
 </head>

@@ -1,11 +1,19 @@
 <?php
 include_once('../conf.php');
-if ($_SESSION['user_role'] > 1) {
+
+if (!isset($_SESSION['login']) || !isset($_SESSION['user_role'])) {
     $_SESSION['notice'] = 'Авторизуйтесь для доступа в админку';
     header("Location:" . URL_ROOT . "login.php");
+    exit;
 }
 
+if ($_SESSION['user_role'] > 1) {
+    $_SESSION['notice'] = 'У вас нет доступа к админке';
+    header("Location:" . URL_ROOT . "index.php");
+    exit;
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -24,43 +32,55 @@ if ($_SESSION['user_role'] > 1) {
 
 <body>
     <?php
-        $mod_name = $_GET['mod'] ?? 'dashboard' ;
+    // $mod_name = $_GET['mod'] ?? 'dashboard';
+    
+    // // $select_category_id = DBQuery("SELECT * FROM `products` WHERE `category_id`='1'");
+    
+    // include( 'blocks/sidebar.php' );
+    // echo '<section id="main_section">';
+    // include( 'blocks/header.php' );
+    
 
-        // $select_category_id = DBQuery("SELECT * FROM `products` WHERE `category_id`='1'");
 
-        include( 'blocks/sidebar.php' );
-        echo '<section id="main_section">';
-        include( 'blocks/header.php' );
-        include( $mod_name . '/front.php' );
-        echo '</section id="main_section">';
+    $mod_name = 'dashboard';
 
-
-        // $select_products = DBQuery("SELECT * FROM `products`");
-
-        // while ($all_select_products = mysqli_fetch_assoc($select_products)) {
-
-        //     $select_cats = DBQuery("SELECT * FROM `cats`");
-
-        //     while ($all_id = mysqli_fetch_assoc($select_cats)) {
-
-        //         if ($all_select_products['category_id'] == $all_id['id']) {
-        //             echo $all_id['name'];
-        //         }
-        //     }
-        // }
-
-        $select_products = DBQuery("SELECT * FROM `products`");
-        $all_select_products = mysqli_fetch_assoc($select_products);
-        // "SELECT * FROM `cats` WHERE `id`='$all_select_products[category_id]' ";
-
-        $category = DBQuery("SELECT * FROM `cats` WHERE `id`='$all_select_products[category_id]'");
-        $all_category = mysqli_fetch_assoc($category);
-
-        // echo $all_category['name'];
-
-        if (isset($_GET['cat'])) {
-            echo $_GET['cat'];
+    if (isset($_GET['mod'])) {
+        if (is_string($_GET['mod'])) {
+            $mod_name = $_GET['mod'];
+        } else {
+            $mod_name = '';
         }
+    }
+
+    include('blocks/sidebar.php');
+    echo '<section id="main_section">';
+    include('blocks/header.php');
+
+    if ($mod_name == 'dashboard') {
+        include('dashboard/front.php');
+    } elseif ($mod_name == 'main') {
+        include('main/front.php');
+    } elseif ($mod_name == 'orders') {
+        include('orders/front.php');
+    } elseif ($mod_name == 'products') {
+        include('products/front.php');
+    } elseif ($mod_name == 'cats') {
+        include('cats/front.php');
+    } else {
+        echo '<h2>Такого раздела не существует</h2>';
+    }
+
+    echo '</section>';
+
+    $select_products = DBQuery("SELECT * FROM `products`");
+    $all_select_products = mysqli_fetch_assoc($select_products);
+    $category = DBQuery("SELECT * FROM `cats` WHERE `id`='$all_select_products[category_id]'");
+    $all_category = mysqli_fetch_assoc($category);
+    
+    if (isset($_GET['cat'])) {
+        echo $_GET['cat'];
+    }
     ?>
 </body>
+
 </html>
