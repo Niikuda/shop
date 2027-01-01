@@ -32,16 +32,6 @@ if ($_SESSION['user_role'] > 1) {
 
 <body>
     <?php
-    // $mod_name = $_GET['mod'] ?? 'dashboard';
-    
-    // // $select_category_id = DBQuery("SELECT * FROM `products` WHERE `category_id`='1'");
-    
-    // include( 'blocks/sidebar.php' );
-    // echo '<section id="main_section">';
-    // include( 'blocks/header.php' );
-    
-
-
     $mod_name = 'dashboard';
 
     if (isset($_GET['mod'])) {

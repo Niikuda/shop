@@ -4,11 +4,6 @@
         <main>
             <?php
 
-                // запрос в бд таблицу orders
-                // вывод через цикл всех записей в таблицу
-                // $q_prods = DBQuery(" SELECT * FROM `cart` WHERE `id`='$_GET[id]' ");
-                // $prod = mysqli_fetch_assoc($q_prods);
-
                 $q_prods = DBQuery(" SELECT * FROM products ");
                 $prods_info = [];
                 while( $q_prod = mysqli_fetch_assoc($q_prods) ) {
@@ -16,7 +11,6 @@
                 }
 
                 $s = DBQuery(" SELECT * FROM `cart`");
-
                 echo '<div class="main-table">
                 <table border="1">
                     <tr>
@@ -35,12 +29,10 @@
                     $ord_cart_sum_total = 0;
 
                     foreach( $ord_cart as $ord_cart_it_k => $ord_cart_it ) {
-                        $ord_cart_prod_sum = $prods_info[$ord['id']]['price'] * $ord_cart_it['amount'];
+                        $ord_cart_prod_sum = $prods_info[$ord_cart_it_k]['price'] * $ord_cart_it['amount'];
                         $ord_cart_sum_total += $ord_cart_prod_sum;
-                        $ord_cart_html .= '<i>' . $prods_info[$ord_cart_it_k]['brand'] . ' ' . $prods_info[$ord_cart_it_k]['model'] . '</i> - ' . $ord_cart_it['amount'] . ' шт | <strong>' . $prods_info[$ord['id']]['price'] . '$ = ' . $ord_cart_prod_sum . '$</strong><br>';
+                        $ord_cart_html .= '<i>' . $prods_info[$ord_cart_it_k]['brand'] . ' ' . $prods_info[$ord_cart_it_k]['model'] . '</i> - ' . $ord_cart_it['amount'] . ' шт | <strong>' . $prods_info[$ord_cart_it_k]['price'] . '$ = ' . $ord_cart_prod_sum . '$</strong><br>';
                     }
-
-                    // $prods_info[$ord['id']]['price']
 
                     echo  '<tr class="row">
                         <td class="id">' . $ord['id'] . '</td>
